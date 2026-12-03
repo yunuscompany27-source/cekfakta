@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tentang Kami — CEKFAKTA</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link href="css/style.css" rel="stylesheet">
+</head>
+<body>
+    <div id="cf-navbar"></div>
+
+    <main>
+        <section class="cf-page-header">
+            <div class="container">
+                <h1 class="h2 fw-bold mb-2">Tentang CEKFAKTA</h1>
+                <p class="mb-0 text-white-50">"Kenali Informasinya, Periksa Faktanya."</p>
+            </div>
+        </section>
+
+        <div class="container">
+            <div class="row g-4 mb-5">
+                <div class="col-lg-6">
+                    <div class="cf-card p-4 h-100">
+                        <h4 class="fw-bold text-navy mb-3"><i class="bi bi-bullseye text-primary me-2"></i>Tujuan CekFakta</h4>
+                        <p class="text-muted mb-0">
+                            CekFakta hadir sebagai platform edukasi literasi digital dan pemeriksaan informasi untuk membantu masyarakat Indonesia mengenali berita palsu (hoaks), mengevaluasi kredibilitas sumber berita, serta menyediakan kanal pelaporan informasi mencurigakan yang ditinjau berbasis bukti.
+                        </p>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="cf-card p-4 h-100">
+                        <h4 class="fw-bold text-navy mb-3"><i class="bi bi-lightbulb text-primary me-2"></i>Manfaat Literasi Digital</h4>
+                        <ul class="text-muted small mb-0 d-flex flex-column gap-2">
+                            <li>Melindungi diri dan keluarga dari penipuan berkedok berita atau tautan palsu.</li>
+                            <li>Membiasakan verifikasi sumber sebelum membagikan informasi ke media sosial.</li>
+                            <li>Meningkatkan daya kritis terhadap manipulasi foto, video, dan judul sensasional.</li>
+                            <li>Membangun ekosistem informasi publik yang sehat dan berbasis data terverifikasi.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Visi & Misi -->
+            <div class="cf-card p-4 p-md-5 mb-5 cf-bg-light-blue border-0">
+                <div class="row g-4">
+                    <div class="col-md-5">
+                        <h4 class="fw-bold text-navy mb-3">Visi</h4>
+                        <p class="text-dark mb-0">
+                            Mewujudkan masyarakat Indonesia yang kritis, cakap digital, dan tangguh terhadap penyebaran disinformasi serta berita hoaks.
+                        </p>
+                    </div>
+                    <div class="col-md-7">
+                        <h4 class="fw-bold text-navy mb-3">Misi</h4>
+                        <ol class="text-dark small mb-0 d-flex flex-column gap-2">
+                            <li>Menyediakan materi edukasi literasi digital yang mudah dipahami oleh seluruh lapisan masyarakat.</li>
+                            <li>Menjalankan pemeriksaan informasi secara objektif dengan wajib menyertakan sumber bukti rujukan.</li>
+                            <li>Membuka partisipasi publik untuk melaporkan informasi mencurigakan secara aman dan terjaga privasinya.</li>
+                        </ol>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Informasi Pengembang -->
+            <div class="cf-card p-4 p-md-5">
+                <h4 class="fw-bold text-navy mb-3"><i class="bi bi-code-slash text-primary me-2"></i>Informasi Pengembang</h4>
+                <div class="row g-4 align-items-center">
+                    <div class="col-md-8">
+                        <p class="small text-muted mb-2">
+                            Platform <strong>CEKFAKTA</strong> dikembangkan menggunakan HTML5, CSS3, Bootstrap 5, JavaScript, dan Supabase (PostgreSQL, Auth, Storage, serta Row Level Security) agar ringan, aman, dan siap di-deploy pada hosting statis maupun InfinityFree.
+                        </p>
+                        <ul class="list-unstyled small mb-0">
+                            <li><strong>Pengembang:</strong> [Nama Pengembang / Tim Anda]</li>
+                            <li><strong>Kontak Resmi:</strong> [email-kontak@domain-anda.com]</li>
+                            <li><strong>Versi Platform:</strong> 1.0.0</li>
+                        </ul>
+                    </div>
+                    <div class="col-md-4 text-md-end">
+                        <a href="laporan.html" class="btn btn-cf-primary"><i class="bi bi-flag me-2"></i>Laporkan Informasi</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <div id="cf-footer"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/config.js"></script>
+    <script src="js/supabase-client.js"></script>
+    <script src="js/components.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => initLayout('tentang'));
+    </script>
+</body>
+</html>

@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Admin — CEKFAKTA</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link href="css/style.css" rel="stylesheet">
+</head>
+<body>
+    <div id="cf-navbar"></div>
+
+    <main>
+        <section class="cf-page-header">
+            <div class="container">
+                <h1 class="h2 fw-bold mb-1">Dashboard Admin CEKFAKTA</h1>
+                <p class="mb-0 text-white-50">Kelola laporan masyarakat, publikasi pemeriksaan fakta berbasis bukti, dan artikel edukasi.</p>
+            </div>
+        </section>
+
+        <div class="container">
+            <!-- Alert Penjaga Role Admin -->
+            <div id="admin-guard-alert" class="alert alert-danger border-0 shadow-sm rounded-3 d-none"></div>
+
+            <div id="admin-main-content" class="d-none">
+                <!-- Statistik Admin -->
+                <div class="row g-3 mb-4">
+                    <div class="col-6 col-lg-3">
+                        <div class="cf-stat-card">
+                            <div class="small text-muted">Total Laporan</div>
+                            <div class="h3 fw-bold text-navy mb-0" id="adm-stat-reports">0</div>
+                        </div>
+                    </div>
+                    <div class="col-6 col-lg-3">
+                        <div class="cf-stat-card">
+                            <div class="small text-muted">Laporan Terverifikasi</div>
+                            <div class="h3 fw-bold text-success mb-0" id="adm-stat-verified">0</div>
+                        </div>
+                    </div>
+                    <div class="col-6 col-lg-3">
+                        <div class="cf-stat-card">
+                            <div class="small text-muted">Publikasi Cek Fakta</div>
+                            <div class="h3 fw-bold text-primary mb-0" id="adm-stat-factchecks">0</div>
+                        </div>
+                    </div>
+                    <div class="col-6 col-lg-3">
+                        <div class="cf-stat-card">
+                            <div class="small text-muted">Artikel Edukasi</div>
+                            <div class="h3 fw-bold text-navy mb-0" id="adm-stat-articles">0</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Navigasi Tab Admin -->
+                <ul class="nav nav-tabs mb-4" role="tablist">
+                    <li class="nav-item">
+                        <button class="nav-link active fw-semibold" id="tab-reports-btn" data-bs-toggle="tab" data-bs-target="#pane-reports" type="button">
+                            <i class="bi bi-inbox me-1"></i>Laporan Masyarakat
+                        </button>
+                    </li>
+                    <li class="nav-item">
+                        <button class="nav-link fw-semibold" id="tab-factchecks-btn" data-bs-toggle="tab" data-bs-target="#pane-factchecks" type="button">
+                            <i class="bi bi-patch-check me-1"></i>Verifikasi &amp; Cek Fakta
+                        </button>
+                    </li>
+                    <li class="nav-item">
+                        <button class="nav-link fw-semibold" id="tab-articles-btn" data-bs-toggle="tab" data-bs-target="#pane-articles" type="button">
+                            <i class="bi bi-journal-richtext me-1"></i>Artikel Edukasi
+                        </button>
+                    </li>
+                    <li class="nav-item">
+                        <button class="nav-link fw-semibold" id="tab-logs-btn" data-bs-toggle="tab" data-bs-target="#pane-logs" type="button">
+                            <i class="bi bi-clock-history me-1"></i>Log Aktivitas
+                        </button>
+                    </li>
+                </ul>
+
+                <div class="tab-content">
+                    <!-- TAB 1: LAPORAN -->
+                    <div class="tab-pane fade show active" id="pane-reports">
+                        <div class="cf-card p-4">
+                            <div class="row g-2 mb-3">
+                                <div class="col-md-4">
+                                    <input type="text" class="form-control form-control-sm" id="admin-report-search" placeholder="Cari judul atau isi laporan...">
+                                </div>
+                                <div class="col-md-3">
+                                    <select class="form-select form-select-sm" id="admin-report-status-filter">
+                                        <option value="">Semua Status</option>
+                                        <option value="Menunggu">Menunggu</option>
+                                        <option value="Diproses">Diproses</option>
+                                        <option value="Terverifikasi">Terverifikasi</option>
+                                        <option value="Ditolak">Ditolak</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-3">
+                                    <select class="form-select form-select-sm" id="admin-report-category-filter">
+                                        <option value="">Semua Kategori</option>
+                                        <option value="Kesehatan">Kesehatan</option>
+                                        <option value="Politik & Pemerintahan">Politik &amp; Pemerintahan</option>
+                                        <option value="Ekonomi & Penipuan">Ekonomi &amp; Penipuan</option>
+                                        <option value="Bencana & Sosial">Bencana &amp; Sosial</option>
+                                        <option value="Teknologi & Siber">Teknologi &amp; Siber</option>
+                                        <option value="Permintaan Cek Fakta">Permintaan Cek Fakta</option>
+                                        <option value="Lainnya">Lainnya</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-2 d-grid">
+                                    <button type="button" class="btn btn-sm btn-cf-navy" id="admin-report-search-btn">Cari</button>
+                                </div>
+                            </div>
+
+                            <div class="table-responsive">
+                                <table class="table table-hover align-middle">
+                                    <thead>
+                                        <tr>
+                                            <th>Informasi</th>
+                                            <th>Kategori</th>
+                                            <th>Status</th>
+                                            <th>Tanggal</th>
+                                            <th>Ubah Status</th>
+                                            <th class="text-end">Aksi</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="admin-reports-tbody"></tbody>
+                                </table>
+                            </div>
+                            <div class="mt-3" id="admin-reports-pagination"></div>
+                        </div>
+                    </div>
+
+                    <!-- TAB 2: VERIFIKASI & FACT CHECKS -->
+                    <div class="tab-pane fade" id="pane-factchecks">
+                        <div class="row g-4">
+                            <div class="col-lg-5">
+                                <div class="cf-card p-4">
+                                    <h5 class="fw-bold text-navy mb-3">Publikasi Verifikasi Fakta</h5>
+                                    <form id="admin-factcheck-form" novalidate>
+                                        <input type="hidden" id="fc-linked-report-id">
+                                        <div class="mb-3">
+                                            <label class="form-label small fw-semibold">Judul Klaim / Berita <span class="text-danger">*</span></label>
+                                            <input type="text" class="form-control form-control-sm" id="fc-title" required>
+                                        </div>
+                                        <div class="mb-3">
+                                            <label class="form-label small fw-semibold">URL Sumber Klaim</label>
+                                            <input type="url" class="form-control form-control-sm" id="fc-url" placeholder="https://...">
+                                        </div>
+                                        <div class="mb-3">
+                                            <label class="form-label small fw-semibold">Isi Klaim <span class="text-danger">*</span></label>
+                                            <textarea class="form-control form-control-sm" id="fc-content" rows="3" required></textarea>
+                                        </div>
+                                        <div class="mb-3">
+                                            <label class="form-label small fw-semibold">Status Verifikasi <span class="text-danger">*</span></label>
+                                            <select class="form-select form-select-sm" id="fc-result-status" required>
+                                                <option value="Fakta">Fakta</option>
+                                                <option value="Hoaks">Hoaks</option>
+                                                <option value="Menyesatkan">Menyesatkan</option>
+                                                <option value="Belum Terverifikasi">Belum Terverifikasi</option>
+                                            </select>
+                                        </div>
+                                        <div class="mb-3">
+                                            <label class="form-label small fw-semibold">Penjelasan Verifikasi <span class="text-danger">*</span></label>
+                                            <textarea class="form-control form-control-sm" id="fc-explanation" rows="3" required></textarea>
+                                        </div>
+                                        <div class="mb-3">
+                                            <label class="form-label small fw-semibold">Sumber Bukti &amp; Rujukan Resmi <span class="text-danger">*</span></label>
+                                            <textarea class="form-control form-control-sm" id="fc-evidence-sources" rows="2" placeholder="Cantumkan tautan atau nama lembaga rujukan resmi" required></textarea>
+                                        </div>
+                                        <button type="submit" class="btn btn-cf-primary btn-sm w-100">Simpan &amp; Publikasikan</button>
+                                    </form>
+                                </div>
+                            </div>
+
+                            <div class="col-lg-7">
+                                <div class="cf-card p-4">
+                                    <h5 class="fw-bold text-navy mb-3">Daftar Pemeriksaan Fakta Terbaru</h5>
+                                    <div class="table-responsive">
+                                        <table class="table table-hover align-middle mb-0">
+                                            <thead>
+                                                <tr>
+                                                    <th>Judul</th>
+                                                    <th>Status</th>
+                                                    <th>Tanggal</th>
+                                                    <th class="text-end">Hapus</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody id="admin-factchecks-tbody"></tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- TAB 3: ARTIKEL EDUKASI -->
+                    <div class="tab-pane fade" id="pane-articles">
+                        <div class="row g-4">
+                            <div class="col-lg-5">
+                                <div class="cf-card p-4">
+                                    <h5 class="fw-bold text-navy mb-3" id="art-form-heading">Tambah Artikel Edukasi Baru</h5>
+                                    <form id="admin-article-form" novalidate>
+                                        <input type="hidden" id="art-id">
+                                        <div class="mb-3">
+                                            <label class="form-label small fw-semibold">Judul Artikel <span class="text-danger">*</span></label>
+                                            <input type="text" class="form-control form-control-sm" id="art-title" required>
+                                        </div>
+                                        <div class="mb-3">
+                                            <label class="form-label small fw-semibold">Slug URL <span class="text-danger">*</span></label>
+                                            <input type="text" class="form-control form-control-sm" id="art-slug" required>
+                                        </div>
+                                        <div class="mb-3">
+                                            <label class="form-label small fw-semibold">URL Thumbnail (Opsional)</label>
+                                            <input type="url" class="form-control form-control-sm" id="art-thumbnail" placeholder="https://...">
+                                        </div>
+                                        <div class="mb-3">
+                                            <label class="form-label small fw-semibold">Isi Artikel <span class="text-danger">*</span></label>
+                                            <textarea class="form-control form-control-sm" id="art-content" rows="6" required></textarea>
+                                        </div>
+                                        <div class="d-flex gap-2">
+                                            <button type="submit" class="btn btn-cf-primary btn-sm flex-grow-1">Simpan Artikel</button>
+                                            <button type="button" class="btn btn-outline-secondary btn-sm" id="btn-reset-article-form">Reset</button>
+                                        </div>
+                                    </form>
+                                </div>
+                            </div>
+
+                            <div class="col-lg-7">
+                                <div class="cf-card p-4">
+                                    <h5 class="fw-bold text-navy mb-3">Daftar Artikel Edukasi</h5>
+                                    <div class="table-responsive">
+                                        <table class="table table-hover align-middle">
+                                            <thead>
+                                                <tr>
+                                                    <th>Judul</th>
+                                                    <th>Slug</th>
+                                                    <th>Tanggal</th>
+                                                    <th class="text-end">Aksi</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody id="admin-articles-tbody"></tbody>
+                                        </table>
+                                    </div>
+                                    <div class="mt-3" id="admin-articles-pagination"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- TAB 4: LOG AKTIVITAS -->
+                    <div class="tab-pane fade" id="pane-logs">
+                        <div class="cf-card p-4">
+                            <h5 class="fw-bold text-navy mb-3">Log Aktivitas Sistem Terbaru</h5>
+                            <div class="table-responsive">
+                                <table class="table table-sm table-hover align-middle mb-0">
+                                    <thead>
+                                        <tr>
+                                            <th>Aktivitas</th>
+                                            <th>Waktu</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="admin-logs-tbody"></tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Modal Detail Laporan -->
+    <div class="modal fade" id="adminReportDetailModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-scrollable">
+            <div class="modal-content rounded-4 border-0">
+                <div class="modal-header border-bottom">
+                    <h5 class="modal-title fw-bold text-navy" id="adm-modal-rep-title">Detail Laporan</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
+                </div>
+                <div class="modal-body p-4">
+                    <div class="row g-2 mb-3 small">
+                        <div class="col-sm-6"><strong>Pelapor:</strong> <span id="adm-modal-rep-name"></span></div>
+                        <div class="col-sm-6"><strong>Kategori:</strong> <span id="adm-modal-rep-cat"></span></div>
+                        <div class="col-sm-6"><strong>Status:</strong> <span id="adm-modal-rep-status"></span></div>
+                        <div class="col-sm-6"><strong>Tanggal:</strong> <span id="adm-modal-rep-date"></span></div>
+                    </div>
+                    <div class="mb-3">
+                        <div class="fw-semibold small text-muted">Link Sumber:</div>
+                        <div class="small" id="adm-modal-rep-url"></div>
+                    </div>
+                    <div class="mb-3">
+                        <div class="fw-semibold small text-muted mb-1">Deskripsi Laporan:</div>
+                        <div class="p-3 bg-light rounded-3 small cf-pre-line" id="adm-modal-rep-desc"></div>
+                    </div>
+                    <div>
+                        <div class="fw-semibold small text-muted">Bukti Gambar:</div>
+                        <div id="adm-modal-rep-evidence"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="cf-footer"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/config.js"></script>
+    <script src="js/supabase-client.js"></script>
+    <script src="js/components.js"></script>
+    <script src="js/admin.js"></script>
+</body>
+</html>

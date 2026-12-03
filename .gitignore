@@ -1,0 +1,16 @@
+# File sistem & editor
+.DS_Store
+Thumbs.db
+*.log
+.vscode/
+.idea/
+
+# Environment & konfigurasi lokal sensitif (jika membuat salinan lokal)
+.env
+.env.local
+htdocs/js/config.local.js
+
+# File sementara
+*.tmp
+*.bak
+node_modules/

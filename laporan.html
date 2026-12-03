@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Laporkan Informasi Mencurigakan — CEKFAKTA</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link href="css/style.css" rel="stylesheet">
+</head>
+<body>
+    <div id="cf-navbar"></div>
+
+    <main>
+        <section class="cf-page-header">
+            <div class="container">
+                <h1 class="h2 fw-bold mb-2">Laporkan Informasi Mencurigakan</h1>
+                <p class="mb-0 text-white-50">Bantu masyarakat terhindar dari hoaks dengan melaporkan berita atau pesan berantai yang perlu diverifikasi.</p>
+            </div>
+        </section>
+
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-lg-8">
+                    <div class="cf-card p-4 p-md-5">
+                        <h4 class="fw-bold text-navy mb-3">Formulir Laporan Masyarakat</h4>
+                        <form id="cf-report-form" novalidate>
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <label for="report-name" class="form-label fw-semibold">Nama Pelapor (Opsional)</label>
+                                    <input type="text" class="form-control" id="report-name" placeholder="Boleh dikosongkan (Anonim)">
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="report-category" class="form-label fw-semibold">Kategori Laporan <span class="text-danger">*</span></label>
+                                    <select class="form-select" id="report-category" required>
+                                        <option value="">Pilih Kategori...</option>
+                                        <option value="Kesehatan">Kesehatan</option>
+                                        <option value="Politik & Pemerintahan">Politik &amp; Pemerintahan</option>
+                                        <option value="Ekonomi & Penipuan">Ekonomi &amp; Penipuan</option>
+                                        <option value="Bencana & Sosial">Bencana &amp; Sosial</option>
+                                        <option value="Teknologi & Siber">Teknologi &amp; Siber</option>
+                                        <option value="Lainnya">Lainnya</option>
+                                    </select>
+                                </div>
+                                <div class="col-12">
+                                    <label for="report-title" class="form-label fw-semibold">Judul Informasi Mencurigakan <span class="text-danger">*</span></label>
+                                    <input type="text" class="form-control" id="report-title" placeholder="Tuliskan judul atau inti klaim yang mencurigakan" required>
+                                </div>
+                                <div class="col-12">
+                                    <label for="report-url" class="form-label fw-semibold">Link Sumber Informasi (Opsional)</label>
+                                    <input type="url" class="form-control" id="report-url" placeholder="https://...">
+                                </div>
+                                <div class="col-12">
+                                    <label for="report-description" class="form-label fw-semibold">Deskripsi Laporan <span class="text-danger">*</span></label>
+                                    <textarea class="form-control" id="report-description" rows="4" placeholder="Jelaskan kronologi, isi pesan, atau alasan mengapa informasi ini mencurigakan..." required></textarea>
+                                </div>
+                                <div class="col-12">
+                                    <label for="report-evidence" class="form-label fw-semibold">Upload Bukti Gambar (Opsional, maks. 5 MB)</label>
+                                    <input type="file" class="form-control" id="report-evidence" accept="image/jpeg,image/png,image/webp,image/gif">
+                                    <div id="evidence-preview-box" class="mt-2 d-none">
+                                        <img id="evidence-preview-img" src="" alt="Pratinjau Bukti" class="img-thumbnail rounded-3" style="max-height: 180px;">
+                                    </div>
+                                </div>
+                                <div class="col-12 d-flex justify-content-end mt-2">
+                                    <button type="submit" class="btn btn-cf-primary px-4">
+                                        <i class="bi bi-send-fill me-2"></i>Kirim Laporan
+                                    </button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+                <div class="col-lg-4">
+                    <div class="cf-card p-4 cf-bg-light-blue border-0 mb-4">
+                        <h5 class="fw-bold text-navy mb-3"><i class="bi bi-lock-fill text-primary me-2"></i>Privasi Pelapor Terjaga</h5>
+                        <p class="small text-muted mb-2">
+                            Data pribadi pelapor (termasuk nama dan akun) <strong>tidak pernah ditampilkan ke publik</strong> dan dilindungi kebijakan Row Level Security (RLS) di database.
+                        </p>
+                        <p class="small text-muted mb-0">
+                            Hanya tim admin pemeriksa fakta yang berwenang meninjau detail laporan untuk proses verifikasi.
+                        </p>
+                    </div>
+
+                    <div class="cf-card p-4">
+                        <h6 class="fw-bold text-navy mb-2">Tips Bukti yang Baik</h6>
+                        <ul class="small text-muted ps-3 mb-0">
+                            <li>Sertakan tautan asli unggahan jika tersedia.</li>
+                            <li>Unggah tangkapan layar (screenshot) yang terbaca jelas.</li>
+                            <li>Cantumkan konteks di mana informasi tersebut ditemukan.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Riwayat Laporan Milik Sendiri (Hanya tampil jika user login) -->
+            <section id="my-reports-section" class="mt-5 d-none">
+                <div class="cf-card p-4">
+                    <h5 class="fw-bold text-navy mb-3">Riwayat Laporan Anda</h5>
+                    <div class="table-responsive">
+                        <table class="table table-hover align-middle mb-0">
+                            <thead>
+                                <tr>
+                                    <th>Judul Informasi</th>
+                                    <th>Kategori</th>
+                                    <th>Status</th>
+                                    <th>Tanggal</th>
+                                </tr>
+                            </thead>
+                            <tbody id="my-reports-tbody"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <div id="cf-footer"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/config.js"></script>
+    <script src="js/supabase-client.js"></script>
+    <script src="js/components.js"></script>
+    <script src="js/laporan.js"></script>
+</body>
+</html>
